@@ -1,448 +1,567 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title> AkVariant Mini Game Hub 🎮</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0d12">
+  <title>AkVariant Game Hub</title>
 
-<style>
-*{box-sizing:border-box}
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --panel: #131720;
+      --panel-2: #191f2b;
+      --text: #f4f6fb;
+      --muted: #929bad;
+      --accent: #b6f36a;
+      --border: rgba(255,255,255,.09);
+    }
 
-body{
-  margin:0;
-  padding:20px;
-  font-family:system-ui,Arial,sans-serif;
-  color:#f8f7ff;
-  background:#10101c;
-}
+    * { box-sizing: border-box; }
 
-main{max-width:600px;margin:0 auto}
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(ellipse at 50% -15%, rgba(182,243,106,.12), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+    }
 
-header{text-align:center;padding:20px 0 26px}
-.logo{font-size:48px}
-h1{font-size:clamp(30px,8vw,44px);margin:4px 0}
-h1 span{color:#a995ff}
-.subtitle{color:#aaa8c1;margin:8px 0}
+    button, select, input { font: inherit; }
 
-.card{
-  background:#1b1b2b;
-  border:1px solid #34344c;
-  border-radius:22px;
-  padding:20px;
-  margin:16px 0;
-}
+    .wrap {
+      width: min(100% - 32px, 900px);
+      margin: auto;
+      padding: 28px 0 48px;
+    }
 
-h2{margin:0 0 8px;font-size:22px}
-.desc{color:#aaa8c1;font-size:14px;margin:0 0 16px}
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 52px;
+    }
 
-button,select,input{
-  font:inherit;
-}
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 800;
+      letter-spacing: -.5px;
+    }
 
-button{
-  border:0;
-  border-radius:13px;
-  padding:13px 16px;
-  font-weight:800;
-  cursor:pointer;
-}
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #10150b;
+      font-size: 20px;
+    }
 
-button:active{transform:scale(.98)}
-.primary{background:#a995ff;color:#171326}
-.secondary{background:#303047;color:#fff}
-button:disabled{opacity:.45;cursor:not-allowed}
+    .status {
+      color: var(--muted);
+      font-size: 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 12px;
+    }
 
-select,input{
-  width:100%;
-  padding:13px;
-  border:1px solid #45455e;
-  border-radius:12px;
-  background:#11111d;
-  color:white;
-  margin-bottom:12px;
-}
+    .hero { margin-bottom: 30px; }
 
-.status{
-  min-height:24px;
-  color:#d5ccff;
-  font-weight:700;
-  line-height:1.5;
-  margin:14px 0 0;
-}
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 11px;
+      font-weight: 800;
+    }
 
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.row button{flex:1}
+    h1 {
+      margin: 12px 0;
+      font-size: clamp(36px, 8vw, 64px);
+      line-height: 1;
+      letter-spacing: -3px;
+    }
 
-.board{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:8px;
-  max-width:330px;
-  margin:16px auto;
-}
+    .hero p {
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 480px;
+      margin: 16px 0 0;
+    }
 
-.cell{
-  aspect-ratio:1;
-  background:#292940;
-  color:#fff;
-  font-size:clamp(32px,10vw,48px);
-  border:1px solid #41415c;
-  border-radius:14px;
-  padding:0;
-}
+    .games {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
 
-footer{
-  text-align:center;
-  color:#77758f;
-  font-size:13px;
-  margin:28px 0 10px;
-}
-</style>
+    .game-card {
+      position: relative;
+      min-height: 178px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.045), transparent 70%),
+        var(--panel);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: transform .2s, border-color .2s, background .2s;
+    }
+
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(182,243,106,.45);
+      background-color: var(--panel-2);
+    }
+
+    .game-icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: rgba(182,243,106,.1);
+      color: var(--accent);
+      font-size: 24px;
+      margin-bottom: 24px;
+    }
+
+    .game-card h2 { margin: 0 0 7px; font-size: 17px; }
+    .game-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .arrow { position: absolute; right: 20px; top: 22px; color: var(--muted); }
+
+    .play-area {
+      display: none;
+      margin-top: 24px;
+      padding: 24px;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      background: var(--panel);
+    }
+
+    .play-area.active { display: block; }
+
+    .play-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .play-head h2 { margin: 0; font-size: 22px; }
+
+    .back {
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: transparent;
+      border-radius: 999px;
+      padding: 9px 13px;
+      cursor: pointer;
+    }
+
+    .game-content { text-align: center; }
+    .message { color: var(--muted); min-height: 24px; margin: 12px 0 20px; }
+
+    .primary, .secondary {
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 17px;
+      cursor: pointer;
+      font-weight: 750;
+    }
+
+    .primary { background: var(--accent); color: #10150b; }
+    .secondary {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 16px;
+    }
+
+    .mode-select {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 18px;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(3, min(22vw, 82px));
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .cell {
+      width: min(22vw, 82px);
+      height: min(22vw, 82px);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      background: var(--panel-2);
+      color: var(--accent);
+      font-size: 30px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .choices {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .choice {
+      width: 78px;
+      height: 78px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 30px;
+      cursor: pointer;
+    }
+
+    .choice:hover { border-color: var(--accent); }
+
+    .guess-row {
+      display: flex;
+      justify-content: center;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    input {
+      width: 120px;
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      outline: none;
+    }
+
+    input:focus { border-color: var(--accent); }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      color: #687182;
+      font-size: 12px;
+    }
+
+    .insta-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .insta-link:hover { text-decoration: underline; }
+
+    @media (max-width: 650px) {
+      header { margin-bottom: 40px; }
+      .games { grid-template-columns: 1fr; }
+      .game-card { min-height: 140px; }
+      .game-icon { margin-bottom: 18px; }
+      .play-area { padding: 18px; }
+      h1 { letter-spacing: -2px; }
+    }
+  </style>
 </head>
 
 <body>
-<main>
+  <main class="wrap">
+    <header>
+      <div class="brand">
+        <div class="brand-mark">✦</div>
+        <span>AkVariant Game Hub</span>
+      </div>
+      <div class="status">● All games free</div>
+    </header>
 
-<header>
-  <div class="logo">🎮</div>
-  <h1>Mini Game <span>Hub</span></h1>
-  <p class="subtitle">Small games. Big timepass.</p>
-</header>
+    <section class="hero">
+      <div class="eyebrow">The little game lounge</div>
+      <h1>Take a quick<br>play break.</h1>
+      <p>Three simple games. No downloads, no sign-up. Just pick a game and play.</p>
+    </section>
 
-<!-- TIC-TAC-TOE -->
-<section class="card">
-  <h2>❌ Tic-Tac-Toe</h2>
-  <p class="desc">Play against the computer or challenge a friend.</p>
+    <section class="games" id="gameCards">
+      <button class="game-card" onclick="openGame('tic')">
+        <span class="arrow">↗</span>
+        <div class="game-icon">✕</div>
+        <h2>Tic-Tac-Toe</h2>
+        <p>Challenge a friend or the computer.</p>
+      </button>
 
-  <select id="tttMode" aria-label="Choose Tic-Tac-Toe mode">
-    <option value="computer">Player vs Computer</option>
-    <option value="friend">Man vs Man</option>
-  </select>
+      <button class="game-card" onclick="openGame('rps')">
+        <span class="arrow">↗</span>
+        <div class="game-icon">✊</div>
+        <h2>Rock Paper Scissors</h2>
+        <p>Make your move. Beat the odds.</p>
+      </button>
 
-  <button class="secondary" id="resetTtt">New game</button>
+      <button class="game-card" onclick="openGame('guess')">
+        <span class="arrow">↗</span>
+        <div class="game-icon">⌁</div>
+        <h2>Number Guess</h2>
+        <p>Can you find the hidden number?</p>
+      </button>
+    </section>
 
-  <div class="board" id="board"></div>
-  <p class="status" id="tttStatus">Your turn! You are X.</p>
-</section>
+    <section class="play-area" id="playArea">
+      <div class="play-head">
+        <h2 id="gameTitle">Game</h2>
+        <button class="back" onclick="backToGames()">← All games</button>
+      </div>
+      <div class="game-content" id="gameContent"></div>
+    </section>
 
-<!-- ROCK PAPER SCISSORS -->
-<section class="card">
-  <h2>✊ Rock Paper Scissors</h2>
-  <p class="desc">Pick one. See if you can beat the computer.</p>
+    <footer>
+      Made for quick breaks ·
+      <a
+        class="insta-link"
+        href="https://www.instagram.com/akshay._voidx?jplx=MWsyaG8zOHh5ZHhwdA=="
+        target="_blank"
+        rel="noopener noreferrer"
+      >@akshay._voidx</a>
+    </footer>
+  </main>
 
-  <div class="row">
-    <button class="primary" onclick="playRps('Rock')">✊ Rock</button>
-    <button class="primary" onclick="playRps('Paper')">✋ Paper</button>
-    <button class="primary" onclick="playRps('Scissors')">✌️ Scissors</button>
-  </div>
+  <script>
+    const area = document.getElementById("playArea");
+    const content = document.getElementById("gameContent");
+    const title = document.getElementById("gameTitle");
 
-  <p class="status" id="rpsStatus">Make your move!</p>
-</section>
+    function openGame(game) {
+      area.classList.add("active");
+      document.getElementById("gameCards").style.display = "none";
 
-<!-- NUMBER GUESS -->
-<section class="card">
-  <h2>🔢 Number Guess</h2>
-  <p class="desc">Guess the secret number from 1 to 100.</p>
+      if (game === "tic") setupTic();
+      if (game === "rps") setupRps();
+      if (game === "guess") setupGuess();
 
-  <input
-    id="guessInput"
-    type="number"
-    min="1"
-    max="100"
-    placeholder="Enter a number"
-  >
-
-  <div class="row">
-    <button class="primary" id="guessButton">Guess</button>
-    <button class="secondary" id="newNumber">New number</button>
-  </div>
-
-  <p class="status" id="guessStatus">
-    I picked a number. Can you find it?
-  </p>
-</section>
-
-<footer>Made for fun. Play fair, laugh lots. ✨</footer>
-</main>
-
-<script>
-// ================================
-// TIC-TAC-TOE
-// ================================
-
-const board = document.getElementById("board");
-const tttStatus = document.getElementById("tttStatus");
-const tttMode = document.getElementById("tttMode");
-
-let cells = Array(9).fill("");
-let player = "X";
-let finished = false;
-let computerThinking = false;
-
-const wins = [
-  [0,1,2],
-  [3,4,5],
-  [6,7,8],
-  [0,3,6],
-  [1,4,7],
-  [2,5,8],
-  [0,4,8],
-  [2,4,6]
-];
-
-function getWinner(){
-  for(const line of wins){
-    if(line.every(index => cells[index] === "X")) return "X";
-    if(line.every(index => cells[index] === "O")) return "O";
-  }
-  return null;
-}
-
-function drawBoard(){
-  board.innerHTML = "";
-
-  cells.forEach((value,index)=>{
-    const button = document.createElement("button");
-    button.className = "cell";
-    button.textContent = value;
-    button.setAttribute("aria-label","Square " + (index+1));
-
-    button.disabled =
-      Boolean(value) || finished || computerThinking;
-
-    button.onclick = () => move(index);
-    board.appendChild(button);
-  });
-}
-
-function updateStatus(){
-  if(finished) return;
-
-  if(tttMode.value === "computer"){
-    tttStatus.textContent = player === "X"
-      ? "Your turn! You are X."
-      : "Computer's turn…";
-  }else{
-    tttStatus.textContent = player + "'s turn!";
-  }
-}
-
-function move(index){
-  if(cells[index] || finished || computerThinking) return;
-
-  cells[index] = player;
-
-  const winner = getWinner();
-
-  if(winner){
-    finished = true;
-
-    if(tttMode.value === "computer"){
-      tttStatus.textContent =
-        winner === "X" ? "You win! 🎉" : "Computer wins! 🤖";
-    }else{
-      tttStatus.textContent = "Player " + winner + " wins! 🎉";
+      area.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    drawBoard();
-    return;
-  }
-
-  if(cells.every(Boolean)){
-    finished = true;
-    tttStatus.textContent = "It's a draw! 🤝";
-    drawBoard();
-    return;
-  }
-
-  player = player === "X" ? "O" : "X";
-
-  drawBoard();
-  updateStatus();
-
-  if(tttMode.value === "computer" && player === "O"){
-    computerThinking = true;
-    drawBoard();
-
-    setTimeout(()=>{
-      computerMove();
-      computerThinking = false;
-      drawBoard();
-      updateStatus();
-    },400);
-  }
-}
-
-// Computer checks for a winning move, then blocks X.
-// If neither is possible, it picks a good available square.
-function computerMove(){
-  let index = findWinningMove("O");
-
-  if(index === -1){
-    index = findWinningMove("X");
-  }
-
-  if(index === -1 && !cells[4]){
-    index = 4;
-  }
-
-  if(index === -1){
-    const corners = [0,2,6,8].filter(i => !cells[i]);
-
-    if(corners.length){
-      index = corners[Math.floor(Math.random()*corners.length)];
+    function backToGames() {
+      area.classList.remove("active");
+      document.getElementById("gameCards").style.display = "grid";
+      content.innerHTML = "";
     }
-  }
 
-  if(index === -1){
-    const available = cells
-      .map((value,i) => value ? -1 : i)
-      .filter(i => i !== -1);
-
-    if(available.length){
-      index = available[Math.floor(Math.random()*available.length)];
+    function setupTic() {
+      title.textContent = "Tic-Tac-Toe";
+      content.innerHTML = `
+        <select class="mode-select" id="ticMode" onchange="resetTic()">
+          <option value="computer">Player vs Computer</option>
+          <option value="friend">Player vs Player</option>
+        </select>
+        <p class="message" id="ticMessage">Your turn — X</p>
+        <div class="board" id="ticBoard"></div>
+        <div class="actions"><button class="secondary" onclick="resetTic()">Restart</button></div>
+      `;
+      resetTic();
     }
-  }
 
-  if(index !== -1){
-    cells[index] = "O";
-  }
+    let ticBoard = [];
+    let ticTurn = "X";
+    let ticOver = false;
 
-  const winner = getWinner();
+    function resetTic() {
+      ticBoard = Array(9).fill("");
+      ticTurn = "X";
+      ticOver = false;
 
-  if(winner){
-    finished = true;
-    tttStatus.textContent = "Computer wins! 🤖";
-  }else if(cells.every(Boolean)){
-    finished = true;
-    tttStatus.textContent = "It's a draw! 🤝";
-  }else{
-    player = "X";
-  }
-}
+      const board = document.getElementById("ticBoard");
+      if (!board) return;
 
-function findWinningMove(mark){
-  for(const line of wins){
-    const values = line.map(index => cells[index]);
-    const markCount = values.filter(value => value === mark).length;
-    const emptyCount = values.filter(value => value === "").length;
+      board.innerHTML = "";
 
-    if(markCount === 2 && emptyCount === 1){
-      return line[values.indexOf("")];
+      for (let i = 0; i < 9; i++) {
+        const cell = document.createElement("button");
+        cell.className = "cell";
+        cell.onclick = () => ticMove(i);
+        board.appendChild(cell);
+      }
+
+      document.getElementById("ticMessage").textContent = "Your turn — X";
     }
-  }
 
-  return -1;
-}
+    function ticMove(i) {
+      if (ticOver || ticBoard[i]) return;
 
-function resetTtt(){
-  cells = Array(9).fill("");
-  player = "X";
-  finished = false;
-  computerThinking = false;
+      ticBoard[i] = ticTurn;
+      drawTic();
 
-  updateStatus();
-  drawBoard();
-}
+      if (checkTic()) return;
 
-document.getElementById("resetTtt").onclick = resetTtt;
-tttMode.onchange = resetTtt;
+      ticTurn = ticTurn === "X" ? "O" : "X";
+      document.getElementById("ticMessage").textContent = "Your turn — " + ticTurn;
 
-drawBoard();
-updateStatus();
+      if (document.getElementById("ticMode").value === "computer" && ticTurn === "O") {
+        const empty = ticBoard.map((v, n) => v ? null : n).filter(v => v !== null);
 
+        if (empty.length) {
+          const pick = empty[Math.floor(Math.random() * empty.length)];
+          ticBoard[pick] = "O";
+          drawTic();
 
-// ================================
-// ROCK PAPER SCISSORS
-// ================================
+          if (checkTic()) return;
 
-function playRps(user){
-  const options = ["Rock","Paper","Scissors"];
-  const computer = options[Math.floor(Math.random()*options.length)];
+          ticTurn = "X";
+          document.getElementById("ticMessage").textContent = "Your turn — X";
+        }
+      }
+    }
 
-  let result;
+    function drawTic() {
+      [...document.querySelectorAll("#ticBoard .cell")].forEach((cell, i) => {
+        cell.textContent = ticBoard[i];
+      });
+    }
 
-  if(user === computer){
-    result = "It's a draw! 🤝";
-  }else if(
-    (user === "Rock" && computer === "Scissors") ||
-    (user === "Paper" && computer === "Rock") ||
-    (user === "Scissors" && computer === "Paper")
-  ){
-    result = "You win! 🎉";
-  }else{
-    result = "Computer wins! 😎";
-  }
+    function checkTic() {
+      const wins = [
+        [0,1,2], [3,4,5], [6,7,8],
+        [0,3,6], [1,4,7], [2,5,8],
+        [0,4,8], [2,4,6]
+      ];
 
-  document.getElementById("rpsStatus").textContent =
-    "You: " + user + " · Computer: " + computer + " — " + result;
-}
+      const win = wins.some(line =>
+        line.every(i => ticBoard[i] && ticBoard[i] === ticBoard[line[0]])
+      );
 
+      const message = document.getElementById("ticMessage");
 
-// ================================
-// NUMBER GUESS
-// ================================
+      if (win) {
+        ticOver = true;
+        message.textContent = ticTurn + " wins!";
+        return true;
+      }
 
-let secretNumber = newSecret();
-let attempts = 0;
-let guessedCorrectly = false;
+      if (ticBoard.every(Boolean)) {
+        ticOver = true;
+        message.textContent = "It's a draw!";
+        return true;
+      }
 
-function newSecret(){
-  return Math.floor(Math.random()*100) + 1;
-}
+      return false;
+    }
 
-function resetGuess(){
-  secretNumber = newSecret();
-  attempts = 0;
-  guessedCorrectly = false;
+    function setupRps() {
+      title.textContent = "Rock Paper Scissors";
+      content.innerHTML = `
+        <p class="message" id="rpsMessage">Choose your move.</p>
+        <div class="choices">
+          <button class="choice" aria-label="Rock" onclick="playRps('Rock')">✊</button>
+          <button class="choice" aria-label="Paper" onclick="playRps('Paper')">✋</button>
+          <button class="choice" aria-label="Scissors" onclick="playRps('Scissors')">✌️</button>
+        </div>
+        <p class="message" id="rpsScore">You 0 — 0 Computer</p>
+        <div class="actions"><button class="secondary" onclick="resetRps()">Reset score</button></div>
+      `;
+      resetRps();
+    }
 
-  document.getElementById("guessInput").value = "";
-  document.getElementById("guessStatus").textContent =
-    "New number picked. Try again!";
-}
+    let youScore = 0;
+    let cpuScore = 0;
 
-function makeGuess(){
-  const input = document.getElementById("guessInput");
-  const guess = Number(input.value);
-  const status = document.getElementById("guessStatus");
+    function playRps(you) {
+      const options = ["Rock", "Paper", "Scissors"];
+      const cpu = options[Math.floor(Math.random() * 3)];
 
-  if(
-    !input.value ||
-    !Number.isInteger(guess) ||
-    guess < 1 ||
-    guess > 100
-  ){
-    status.textContent = "Enter a whole number from 1 to 100.";
-    return;
-  }
+      let result;
 
-  if(guessedCorrectly){
-    status.textContent = "You already found it! Tap New number to play again.";
-    return;
-  }
+      if (you === cpu) {
+        result = "It's a tie.";
+      } else if (
+        (you === "Rock" && cpu === "Scissors") ||
+        (you === "Paper" && cpu === "Rock") ||
+        (you === "Scissors" && cpu === "Paper")
+      ) {
+        result = "You win this round!";
+        youScore++;
+      } else {
+        result = "Computer wins this round!";
+        cpuScore++;
+      }
 
-  attempts++;
+      document.getElementById("rpsMessage").textContent = `${you} vs ${cpu} — ${result}`;
+      document.getElementById("rpsScore").textContent = `You ${youScore} — ${cpuScore} Computer`;
+    }
 
-  if(guess === secretNumber){
-    guessedCorrectly = true;
-    status.textContent =
-      "Correct! 🎉 You got it in " + attempts + " guesses.";
-  }else if(guess < secretNumber){
-    status.textContent = "Too low! Try a higher number.";
-  }else{
-    status.textContent = "Too high! Try a lower number.";
-  }
-}
+    function resetRps() {
+      youScore = 0;
+      cpuScore = 0;
 
-document.getElementById("guessButton").onclick = makeGuess;
-document.getElementById("newNumber").onclick = resetGuess;
+      const score = document.getElementById("rpsScore");
+      if (score) score.textContent = "You 0 — 0 Computer";
 
-document.getElementById("guessInput").addEventListener("keydown",event=>{
-  if(event.key === "Enter"){
-    makeGuess();
-  }
-});
-</script>
+      const message = document.getElementById("rpsMessage");
+      if (message) message.textContent = "Choose your move.";
+    }
 
+    function setupGuess() {
+      title.textContent = "Number Guess";
+      content.innerHTML = `
+        <p class="message">I'm thinking of a number from 1 to 100.</p>
+        <div class="guess-row">
+          <input id="guessInput" type="number" min="1" max="100" placeholder="Your guess">
+          <button class="primary" onclick="checkGuess()">Guess</button>
+        </div>
+        <p class="message" id="guessMessage">You have 7 attempts.</p>
+        <div class="actions"><button class="secondary" onclick="setupGuess()">New number</button></div>
+      `;
+
+      guessNumber = Math.floor(Math.random() * 100) + 1;
+      attempts = 7;
+    }
+
+    let guessNumber = 0;
+    let attempts = 7;
+
+    function checkGuess() {
+      const input = document.getElementById("guessInput");
+      const value = Number(input.value);
+      const message = document.getElementById("guessMessage");
+
+      if (!value || value < 1 || value > 100) {
+        message.textContent = "Enter a number between 1 and 100.";
+        return;
+      }
+
+      attempts--;
+
+      if (value === guessNumber) {
+        message.textContent = `Correct! You found it with ${attempts + 1} attempt(s) left.`;
+        input.disabled = true;
+      } else if (attempts === 0) {
+        message.textContent = `Game over. The number was ${guessNumber}.`;
+        input.disabled = true;
+      } else {
+        message.textContent =
+          `${value < guessNumber ? "Too low" : "Too high"} — ${attempts} attempt(s) left.`;
+      }
+    }
+  </script>
 </body>
 </html>
